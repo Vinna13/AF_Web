@@ -1,0 +1,33 @@
+<main class="container">
+  <h1>Gestor Financeiro Pessoal</h1>
+
+  <section class="resumo">
+    <div class="card">Receitas<br /><strong class="verde">{{ totalReceitas | currency: 'BRL' }}</strong></div>
+    <div class="card">Despesas<br /><strong class="vermelho">{{ totalDespesas | currency: 'BRL' }}</strong></div>
+    <div class="card">Saldo<br />
+      <strong [class]="saldo >= 0 ? 'verde' : 'vermelho'">{{ saldo | currency: 'BRL' }}</strong>
+    </div>
+  </section>
+
+  <app-movimentacao-form
+    [editando]="editando"
+    (salvar)="salvar($event)"
+    (cancelar)="editando = null"
+  ></app-movimentacao-form>
+
+  <section class="filtro">
+    <label>Filtrar por categoria:</label>
+    <select [(ngModel)]="filtroCategoria">
+      <option value="">Todas</option>
+      @for (c of categorias; track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+  </section>
+
+  <app-movimentacao-lista
+    [movimentacoes]="filtradas"
+    (editar)="editando = $event"
+    (excluir)="excluir($event)"
+  ></app-movimentacao-lista>
+</main>

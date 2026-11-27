@@ -1,0 +1,7 @@
+.container { max-width: 800px; margin: 0 auto; padding: 16px; font-family: Arial, sans-serif; }
+.resumo { display: flex; gap: 12px; margin-bottom: 20px; }
+.card { flex: 1; padding: 12px; background: #fafafa; border: 1px solid #ddd; text-align: center; }
+.verde { color: #2e7d32; }
+.vermelho { color: #c62828; }
+.filtro { margin: 20px 0 10px; }
+.filtro select { padding: 6px; margin-left: 8px; }
