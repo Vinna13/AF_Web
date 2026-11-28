@@ -6,34 +6,8 @@ import { CATEGORIAS, Movimentacao } from '../models/movimentacao';
   selector: 'app-movimentacao-lista',
   standalone: true,
   imports: [CurrencyPipe, DatePipe],
-  template: `
-    @if (movimentacoes.length === 0) {
-      <p>Nenhuma movimentação encontrada.</p>
-    }
-    <ul>
-      @for (m of movimentacoes; track m._id) {
-        <li [style.border-left-color]="cor(m.categoria)">
-          <div class="info">
-            <strong>{{ m.descricao }}</strong>
-            <small>{{ m.categoria }} • {{ m.data | date: 'dd/MM/yyyy' : 'UTC' }}</small>
-          </div>
-          <span [class]="m.tipo">
-            {{ m.tipo === 'despesa' ? '-' : '+' }}{{ m.valor | currency: 'BRL' }}
-          </span>
-          <button (click)="editar.emit(m)">Editar</button>
-          <button (click)="excluir.emit(m)">Excluir</button>
-        </li>
-      }
-    </ul>
-  `,
-  styles: [`
-    ul { list-style: none; padding: 0; }
-    li { display: flex; align-items: center; gap: 12px; padding: 10px;
-         margin-bottom: 6px; background: #f5f5f5; border-left: 8px solid #999; }
-    .info { flex: 1; display: flex; flex-direction: column; }
-    .receita { color: #2e7d32; font-weight: bold; }
-    .despesa { color: #c62828; font-weight: bold; }
-  `],
+  templateUrl: './movimentacao-lista.component.html',
+  styleUrl: './movimentacao-lista.component.css'
 })
 export class MovimentacaoListaComponent {
   @Input() movimentacoes: Movimentacao[] = [];
